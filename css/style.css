@@ -73,41 +73,41 @@ main {
   z-index: 2;
 }
 
+.footer_left_image {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 4;
+  width: 575px;
+  height: 400px;
+}
+
+.credits_group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 50px;
+}
+
+.credits {
+  font-family: pixelart, sans-serif;
+  color: white;
+  text-align: center;
+  margin-top: 100px;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 17px;
+}
+
 footer {
-  .footer_left_image {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    z-index: 4;
-    width: 575px;
-    height: 400px;
-  }
+  a {
+    animation: color-change 10s infinite;
 
-  .credits_group {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 50px;
-  }
-
-  .credits {
-    font-family: pixelart, sans-serif;
-    color: white;
-    text-align: center;
-    margin-top: 100px;
-    user-select: none;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 17px;
-
-    a {
-      animation: color-change 10s infinite;
-
-      &:hover {
-        color: var(--credits-hover);
-        animation: none;
-      }
+    &:hover {
+      color: var(--credits-hover);
+      animation: none;
     }
   }
 }
@@ -246,13 +246,6 @@ p {
   }
 }
 
-@media screen and (max-width: 580px) {
-  main {
-    margin: 0;
-    background-color: rgba(0, 0, 0, 0.849);
-  }
-}
-
 @media screen and (max-width: 980px) {
   #welcome p {
     margin: 0 25%;
@@ -260,9 +253,27 @@ p {
   }
 }
 
-@media screen and (max-width: 770px) {
-  .footer_left_image {
+@media screen and (max-width: 580px) {
+  body {
+    background-size: auto 300vh;
+    background-position: left top;
+  }
+
+  main {
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.849);
+  }
+
+  .floor {
     display: none;
+  }
+
+  footer {
+    height: 750px;
+  }
+
+  .footer-parallax {
+    padding-top: 80px;
   }
 }
 
@@ -270,8 +281,8 @@ p {
   .credits_group {
     flex-direction: column;
     align-items: center;
-    gap: 20px;
-    margin-top: 100px;
+    gap: 50px;
+    margin-top: 250px;
   }
 
   .credits {

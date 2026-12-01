@@ -5,8 +5,6 @@ window.addEventListener("load", () => {
         "img/rocket/rocket_animation.png",
         "img/rocket/rocket.png",
         "img/icon.png",
-        "img/footer_left.png",
-        "img/footer.gif",
         "img/github_logo.png",
         "img/close_drawing.png",
         "img/open_drawing.png",
