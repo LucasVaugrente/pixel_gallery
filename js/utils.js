@@ -1,8 +1,7 @@
+const link_website = "https://lucasvaugrente.github.io/pixel_gallery/";
+
 const footer = document.querySelector('footer');
 const floor_gap = 215;
-
-let scrollTimeout;
-let ignoreScrollEvents = false;
 
 export let settings = {
     slow: 1000,
@@ -116,5 +115,6 @@ export {
     scrollToX,
     linearTween,
     easeInOutCuaic,
-    detectMobile
+    detectMobile,
+    link_website
 };

@@ -1,13 +1,8 @@
-import { detectMobile } from "./utils.js";
-
-const link_website = "https://lucasvaugrente.github.io/pixel_gallery/";
+import { detectMobile, link_website } from "./utils.js";
 
 const container = document.querySelector('.container');
 
 const isPhone = window.innerWidth < 580;
-
-const burgerMenu = document.getElementById('menu-filters-button');
-const sideMenu = document.getElementById('filters-sidebar');
 
 const jsonData = {};
 
@@ -77,6 +72,60 @@ fetch(link_website + 'data/drawings.json')
         const modalImg = document.getElementById("fullImage");
         const infos_drawing = document.getElementById("infos_drawing");
 
+        const modalImgBox = document.getElementById("imgModal");
+
+        let hqUrl = null;
+
+        function getGoodQualityImage(src) {
+            const clean = src.split(/[?#]/)[0];
+            const dot = clean.lastIndexOf(".");
+            if (dot === -1) return [];
+
+            const base = clean.slice(0, dot);
+            const ext = clean.slice(dot).toLowerCase();
+            if (base.endsWith("_gq")) return [];
+
+            const exts = [ext, ".png", ".gif"].filter((extension, i, arr) => arr.indexOf(extension) === i && (extension === ".png" || extension === ".gif"));
+            return exts.map(extension => `${base}_gq${extension}`);
+        }
+
+        function imageExists(url) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = url;
+            });
+        }
+
+        async function findGoodQuality(src) {
+            for (const url of getGoodQualityImage(src)) {
+                if (await imageExists(url)) return url;
+            }
+            return null;
+        }
+
+        function fitModalImage() {
+            const nw = modalImg.naturalWidth;
+            const nh = modalImg.naturalHeight;
+            if (!nw || !nh) return;
+
+            const maxW = Math.min(modalImgBox.clientWidth || window.innerWidth, window.innerWidth * 0.9);
+            const maxH = window.innerHeight * 0.7;
+
+            const fit = Math.min(maxW / nw, maxH / nh);
+
+            const scale = fit >= 1 ? Math.floor(fit) : fit;
+
+            modalImg.style.width = `${nw * scale}px`;
+            modalImg.style.height = `${nh * scale}px`;
+        }
+
+        modalImg.addEventListener("load", fitModalImage);
+        window.addEventListener("resize", () => {
+            if (modal.classList.contains("show")) fitModalImage();
+        });
+
         let scrollPosition = 0;
 
         const seeButtons = document.querySelectorAll(".seeDrawingButton");
@@ -85,6 +134,13 @@ fetch(link_website + 'data/drawings.json')
             if (!detectMobile()) {
                 button.addEventListener("click", () => {
                     modalImg.src = button.parentElement.parentElement.style.backgroundImage.split("url(")[1].split(")")[0].replace(/['"]/g, "").replace("../", "");
+
+                    hqUrl = null;
+                    const currentSrc = modalImg.src;
+                    findGoodQuality(currentSrc).then((url) => {
+                        if (modalImg.src === currentSrc) hqUrl = url;
+                    });
+
                     modal.classList.add("show");
 
                     document.documentElement.classList.add("no-scroll");
@@ -128,9 +184,8 @@ fetch(link_website + 'data/drawings.json')
 
         const openTab = document.querySelector(".modal .open-new-tab");
         openTab.addEventListener("click", () => {
-            if (modalImg.src) {
-                window.open(modalImg.src, '_blank');
-            }
+            if (!modalImg.src) return;
+            window.open(hqUrl || modalImg.src, "_blank");
         });
 
         const help = document.querySelector(".help-modal");

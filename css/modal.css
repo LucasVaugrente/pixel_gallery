@@ -7,16 +7,16 @@
   background-color: var(--modal-background-color-dark);
   border: solid 4px var(--modal-border);
   box-shadow:
-          1px 1px 0 var(--modal-border),
-          2px 2px 0 var(--modal-border),
-          3px 3px 0 var(--modal-border),
-          4px 4px 0 var(--modal-border),
-          5px 5px 0 var(--modal-border),
-          6px 6px 0 var(--modal-border),
-          7px 7px 0 var(--modal-border),
-          8px 8px 0 var(--modal-border),
-          9px 9px 0 var(--modal-border),
-          10px 10px 0 var(--modal-border);
+    1px 1px 0 var(--modal-border),
+    2px 2px 0 var(--modal-border),
+    3px 3px 0 var(--modal-border),
+    4px 4px 0 var(--modal-border),
+    5px 5px 0 var(--modal-border),
+    6px 6px 0 var(--modal-border),
+    7px 7px 0 var(--modal-border),
+    8px 8px 0 var(--modal-border),
+    9px 9px 0 var(--modal-border),
+    10px 10px 0 var(--modal-border);
 
   z-index: -1;
   transform: translateY(250rem);
@@ -88,7 +88,11 @@
 }
 
 #fullImage {
+  display: block;
   border: 3px solid white;
+  margin: 0 auto;
+  object-fit: contain;
+  image-rendering: pixelated;
 }
 
 #caption {
@@ -165,11 +169,11 @@
   transform-style: preserve-3d;
   z-index: 3;
   box-shadow:
-          1px 1px 0 var(--modal-border),
-          2px 2px 0 var(--modal-border),
-          3px 3px 0 var(--modal-border),
-          4px 4px 0 var(--modal-border),
-          5px 5px 0 var(--modal-border);
+    1px 1px 0 var(--modal-border),
+    2px 2px 0 var(--modal-border),
+    3px 3px 0 var(--modal-border),
+    4px 4px 0 var(--modal-border),
+    5px 5px 0 var(--modal-border);
   transition: opacity 0.2s ease-in-out !important;
 
   &:active {

@@ -3,10 +3,9 @@
     {
       "class": "sunrise",
       "title": "Sunrise",
-      "image": "img/projects/sunrise.gif",
+      "image": "img/projects/sunrise.png",
       "resolution": "200x120px",
-      "frames": 261,
-      "type": "gif",
+      "type": "png",
       "format": "landscape",
       "software": "Pixilart",
       "colors": 54,
@@ -339,7 +338,7 @@
     {
       "class": "Where_the_wind_rests",
       "title": "Where the Wind Rests",
-      "image": "img/projects/Where_the_wind_rests.gif",
+      "image": "img/projects/where_the_wind_rests.gif",
       "resolution": "270x250px",
       "type": "gif",
       "frames": 16,
@@ -384,7 +383,7 @@
     {
       "class": "hike",
       "title": "Hike",
-      "image": "img/projects/space_violet.png",
+      "image": "img/projects/hike.png",
       "resolution": "200x200px",
       "type": "png",
       "format": "square",
