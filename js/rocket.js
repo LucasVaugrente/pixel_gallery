@@ -1,9 +1,9 @@
-import {getScrollPercentage, slowScrollToTop, easeInOutCuaic, settings} from "./utils.js";
+import { getScrollPercentage, slowScrollToTop, easeInOutCuaic, settings } from "./utils.js";
 
 const rocket = document.querySelector('.svg_rocket');
 const listDrawingTooltip = document.querySelectorAll('.listDrawingTooltip');
 const footer = document.querySelector('footer');
-const launchButton = document.querySelector('.launchRocket');
+// const launchButton = document.querySelector('.launchRocket');
 
 const isPhone = window.innerWidth < 580;
 
@@ -11,6 +11,22 @@ const numberSmoke = 10000;
 let generateSmokeZone = false;
 let generateSmokeInProgress = false;
 let previousScrollPercentage = getScrollPercentage();
+
+const LANDING_OFFSET = 300;
+
+const SMOKE_SPRITES = [
+    "img/rocket/smoke1.png",
+    "img/rocket/smoke2.png",
+    "img/rocket/smoke3.png",
+];
+
+const SMOKE_SIZE_MIN = 16;
+const SMOKE_SIZE_MAX = 32;
+
+SMOKE_SPRITES.forEach((src) => {
+    const img = new Image();
+    img.src = src;
+});
 
 let isDragging = false;
 let dragOffsetY = 0;
@@ -34,8 +50,8 @@ if (isPhone) {
 else {
     document.addEventListener("scroll", function () {
         const scrollPercentage = getScrollPercentage();
-        const scrollDirection = scrollPercentage > previousScrollPercentage ? 'down' : 'up';
-        const maxTop = window.innerHeight - footer.offsetHeight / 2;
+        // const scrollDirection = scrollPercentage > previousScrollPercentage ? 'down' : 'up';
+        const maxTop = getMaxTop();
         const newTop = (scrollPercentage / 100) * maxTop;
 
         document.body.style.backgroundPositionY = `${scrollPercentage}%`;
@@ -66,13 +82,13 @@ else {
             generateSmoke();
         }
 
-        if (scrollPercentage > 99 && scrollDirection === 'down') {
-            launchButton.classList.add("show");
-        }
+        // if (scrollPercentage > 99 && scrollDirection === 'down') {
+        //     launchButton.classList.add("show");
+        // }
 
-        if (scrollPercentage < 99.95 && scrollDirection === 'up') {
-            launchButton.classList.remove("show");
-        }
+        // if (scrollPercentage < 99.95 && scrollDirection === 'up') {
+        //     launchButton.classList.remove("show");
+        // }
 
         rocket.style.top = newTop + 'px';
 
@@ -94,7 +110,7 @@ else {
 
         let newTop = e.clientY - dragOffsetY;
 
-        const maxTop = window.innerHeight - footer.offsetHeight / 2;
+        const maxTop = getMaxTop();
 
         newTop = Math.max(0, Math.min(newTop, maxTop));
 
@@ -118,17 +134,17 @@ else {
     });
 }
 
-launchButton.addEventListener('click', () => {
-    const titleWelcome = document.querySelector('.welcome_text');
-    const subtitleWelcome = document.querySelector('#welcome p');
-    titleWelcome.innerHTML = "Thank you for visiting my page 🤗";
-    subtitleWelcome.innerHTML = "";
-    document.documentElement.classList.add('smooth-scroll');
-    settings.slow = 15000;
-    settings.effect = easeInOutCuaic;
-    generateSmoke();
-    slowScrollToTop();
-});
+// launchButton.addEventListener('click', () => {
+//     const titleWelcome = document.querySelector('.welcome_text');
+//     const subtitleWelcome = document.querySelector('#welcome p');
+//     titleWelcome.innerHTML = "Thank you for visiting my page 🤗";
+//     subtitleWelcome.innerHTML = "";
+//     document.documentElement.classList.add('smooth-scroll');
+//     settings.slow = 15000;
+//     settings.effect = easeInOutCuaic;
+//     generateSmoke();
+//     slowScrollToTop();
+// });
 
 /**
  *
@@ -136,31 +152,31 @@ launchButton.addEventListener('click', () => {
  * @returns {number} Le pourcentage de défilement
  *
  */
-function animatePixel(pixelSmoke, rightMax, goToRight) {
-    let delay = 4000;
+function animatePixel(pixelSmoke, rightMax) {
+    const delay = 4000;
     pixelSmoke.style.right = `${rightMax}px`;
-    pixelSmoke.style.backgroundColor = "rgba(207, 207, 207, 0.774)";
+
     setTimeout(() => {
-        pixelSmoke.style.backgroundColor = "rgba(240, 240, 240, 0.774)";
+        pixelSmoke.style.opacity = "0.6";
         setTimeout(() => {
-            pixelSmoke.style.backgroundColor = "transparent";
+            pixelSmoke.style.opacity = "0";
         }, 1000);
     }, 1000);
+
     if (Math.random() < 0.7) {
-        setTimeout(function () {
+        setTimeout(() => {
             if (rightMax > 250) {
                 pixelSmoke.style.bottom = Math.floor(Math.random() * 71) + 200 + "px";
             }
         }, 500);
     }
-    if ((goToRight && rightMax > window.innerWidth - 5) || pixelSmoke.getBoundingClientRect().bottom > window.innerHeight) {
-        pixelSmoke.parentNode.removeChild(pixelSmoke);
-        return 0;
+
+    if (pixelSmoke.getBoundingClientRect().bottom > window.innerHeight) {
+        pixelSmoke.remove();
+        return;
     }
 
-    setTimeout(function () {
-        pixelSmoke.parentNode.removeChild(pixelSmoke);
-    }, delay);
+    setTimeout(() => pixelSmoke.remove(), delay);
 }
 
 function generateSmoke() {
@@ -171,31 +187,25 @@ function generateSmoke() {
         const blockSmoke = document.createElement("div");
         blockSmoke.classList.add("pixelSmoke");
 
-        const bottom = Math.floor(Math.random() * 16) + 200;
+        const bottom = Math.floor(Math.random() * 16) + 150;
         const rightMin = 60;
-        const width_height = Math.floor(Math.random() * 5) + 3;
+        const size = Math.floor(Math.random() * (SMOKE_SIZE_MAX - SMOKE_SIZE_MIN + 1)) + SMOKE_SIZE_MIN;
+        const sprite = SMOKE_SPRITES[Math.floor(Math.random() * SMOKE_SPRITES.length)];
 
         blockSmoke.style.right = `${rightMin}px`;
         blockSmoke.style.bottom = `${bottom}px`;
-        blockSmoke.style.width = `${width_height}px`;
-        blockSmoke.style.height = `${width_height}px`;
+        blockSmoke.style.width = `${size}px`;
+        blockSmoke.style.height = `${size}px`;
+        blockSmoke.style.backgroundImage = `url("${sprite}")`;
 
         smokeRocket.appendChild(blockSmoke);
 
-        let randomNumber;
-        let goToRight = false;
-        if (Math.random() < 0.8) {
-            randomNumber = Math.floor(Math.random() * 401) + rightMin + 90;
-        } else {
-            randomNumber = Math.floor(Math.random() * rightMin);
-            goToRight = true;
-        }
+        const rightMax = Math.floor(Math.random() * 401) + rightMin + 90;
 
-        const rightMax = randomNumber;
         const delay = Math.floor(Math.random() * 1001) + 100;
         setTimeout(() => {
             blockSmoke.style.opacity = "1";
-            animatePixel(blockSmoke, rightMax, goToRight);
+            animatePixel(blockSmoke, rightMax);
         }, delay);
 
         smokeCount++;
@@ -208,4 +218,7 @@ function generateSmoke() {
     if (!generateSmokeZone) {
         generatePixelSmoke();
     }
+}
+function getMaxTop() {
+    return window.innerHeight - LANDING_OFFSET;
 }

@@ -1,261 +1,264 @@
 .svg_rocket {
-    cursor: pointer;
-    position: fixed;
-    filter: drop-shadow(0 40px 15px rgb(255, 240, 25));
-    top: 10px;
-    right: 0;
-    background: url("../img/rocket/rocket.png") no-repeat center;
-    background-size: contain;
-    width: 113px;
-    height: 194px;
-    z-index: 2;
-    margin: 1em;
-    transition: transform 0.8s ease-in-out;
+  cursor: pointer;
+  position: fixed;
+  filter: drop-shadow(0 40px 15px rgb(255, 240, 25));
+  top: 10px;
+  right: 0;
+  background: url("../img/rocket/rocket.png") no-repeat center;
+  background-size: contain;
+  width: 113px;
+  height: 194px;
+  z-index: 2;
+  margin: 1em;
+  transition: transform 0.8s ease-in-out;
 
-    &.onspace {
-        background: url("../img/rocket/rocket_animation.png") 0 0;
-        background-size: 1100px 200px;
-        width: 75px;
-        height: 200px;
-        right: 19px;
-        animation: rocketFire 1s steps(15) infinite, rocketMove 2s ease-in-out infinite; /* 15: le nombre de frames de la fusée */
+  &.onspace {
+    background: url("../img/rocket/rocket_animation.png") 0 0;
+    background-size: 1100px 200px;
+    width: 75px;
+    height: 200px;
+    right: 19px;
+    animation:
+      rocketFire 1s steps(15) infinite,
+      rocketMove 2s ease-in-out infinite; /* 15: le nombre de frames de la fusée */
 
-        &:active {
-            animation: rocketFire 1s steps(15) infinite, rocketMove 2s ease-in-out infinite, selectRocket 0.3s;
-            background-image: url("../img/rocket/rocket_animation_select.png");
-        }
+    &:active {
+      animation:
+        rocketFire 1s steps(15) infinite,
+        rocketMove 2s ease-in-out infinite,
+        selectRocket 0.3s;
+      background-image: url("../img/rocket/rocket_animation_select.png");
     }
+  }
 
-    &.landing {
-        background: url("../img/rocket/rocket_animation_small.png") 0 0;
-        background-size: 1100px 200px;
-        width: 74px;
-        height: 200px;
-        right: 19px;
-        animation: rocketFire 1s steps(15) infinite, rocketMove 2s ease-in-out infinite;
+  &.landing {
+    background: url("../img/rocket/rocket_animation_small.png") 0 0;
+    background-size: 1100px 200px;
+    width: 74px;
+    height: 200px;
+    right: 19px;
+    animation:
+      rocketFire 1s steps(15) infinite,
+      rocketMove 2s ease-in-out infinite;
 
-        &:active {
-            animation: rocketFire 1s steps(15) infinite, rocketMove 2s ease-in-out infinite, selectRocket 0.3s;
-            background-image: url("../img/rocket/rocket_animation_small_select.png");
-        }
+    &:active {
+      animation:
+        rocketFire 1s steps(15) infinite,
+        rocketMove 2s ease-in-out infinite,
+        selectRocket 0.3s;
+      background-image: url("../img/rocket/rocket_animation_small_select.png");
     }
+  }
+}
+
+.pixelSmoke {
+  position: absolute;
+  opacity: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
+  z-index: 3;
+  transition:
+    right 4s ease-out,
+    bottom 1.5s ease-out,
+    opacity 1s linear;
 }
 
 #tooltip_rocket {
-    position: fixed;
-    margin: 20px;
-    padding: 15px;
-    top: 40px;
-    right: 100px;
-    border-radius: 10px;
-    background-color: rgba(255, 255, 255, 0.777);
-    box-shadow: 0 0 10px #545454;
-    color: white;
-    z-index: 3;
-    opacity: 0;
-    width: 150px;
-    height: 52px;
-    transition: opacity 0.2s ease-in-out;
-    user-select: none;
+  position: fixed;
+  margin: 20px;
+  padding: 15px;
+  top: 40px;
+  right: 100px;
+  border-radius: 10px;
+  background-color: rgba(255, 255, 255, 0.777);
+  box-shadow: 0 0 10px #545454;
+  color: white;
+  z-index: 3;
+  opacity: 0;
+  width: 150px;
+  height: 52px;
+  transition: opacity 0.2s ease-in-out;
+  user-select: none;
 
-    &:before {
-        content: "";
-        display: block;
-        width: 0;
-        height: 0;
-        position: absolute;
-        border-top: 15px solid transparent;
-        border-bottom: 15px solid transparent;
-        border-left: 15px solid rgba(255, 255, 255, 0.777);
-        border-radius: 8px;
-        right: -14px;
-        top: 25px;
-    }
+  &:before {
+    content: "";
+    display: block;
+    width: 0;
+    height: 0;
+    position: absolute;
+    border-top: 15px solid transparent;
+    border-bottom: 15px solid transparent;
+    border-left: 15px solid rgba(255, 255, 255, 0.777);
+    border-radius: 8px;
+    right: -14px;
+    top: 25px;
+  }
 }
 
 .tip {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
 #landingRocket,
 .launchRocket {
-    font-family: pixelart, serif;
-    font-size: 20px;
-    background-color: var(--modal-close-button);
-    color: white;
-    text-decoration: none;
-    border: solid 2px var(--modal-border);
-    padding: 10px 9px 7px 10px;
-    cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    transform-style: preserve-3d;
-    z-index: 3;
-    box-shadow:
-            1px 1px 0 var(--modal-border),
-            2px 2px 0 var(--modal-border),
-            3px 3px 0 var(--modal-border),
-            4px 4px 0 var(--modal-border),
-            5px 5px 0 var(--modal-border);
-    transition: opacity 0.2s ease-in-out !important;
+  font-family: pixelart, serif;
+  font-size: 20px;
+  background-color: var(--modal-close-button);
+  color: white;
+  text-decoration: none;
+  border: solid 2px var(--modal-border);
+  padding: 10px 9px 7px 10px;
+  cursor: pointer;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  transform-style: preserve-3d;
+  z-index: 3;
+  box-shadow:
+    1px 1px 0 var(--modal-border),
+    2px 2px 0 var(--modal-border),
+    3px 3px 0 var(--modal-border),
+    4px 4px 0 var(--modal-border),
+    5px 5px 0 var(--modal-border);
+  transition: opacity 0.2s ease-in-out !important;
 }
 
 #landingRocket {
-    position: relative;
-    user-select: none;
+  position: relative;
+  user-select: none;
+
+  &:active {
+    background: var(--modal-border);
+    box-shadow: 0 0 0 black;
+    transform: translate(5px, 5px) !important;
+  }
+
+  &:hover {
+    background-color: #952f2f;
 
     &:active {
-        background: var(--modal-border);
-        box-shadow: 0 0 0 black;
-        transform: translate(5px, 5px) !important;
+      background: var(--modal-border);
     }
-
-    &:hover {
-        background-color: #952f2f;
-
-        &:active {
-            background: var(--modal-border);
-        }
-    }
+  }
 }
 
 .launchRocket {
-    position: absolute;
-    bottom: 30px;
-    right: 30px;
-    animation: hideLaunchButton 0.4s ease-out forwards;
-    user-select: none;
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  animation: hideLaunchButton 0.4s ease-out forwards;
+  user-select: none;
 
-    &.show {
-        animation: showLaunchButton 0.4s ease-out forwards;
-    }
+  &.show {
+    animation: showLaunchButton 0.4s ease-out forwards;
+  }
+
+  &:active {
+    background: rgb(3, 15, 37);
+    box-shadow: 0 0 0 black;
+    transform: translate(5px, 5px) !important;
+  }
+
+  &:hover {
+    background-color: #952f2f;
 
     &:active {
-        background: rgb(3, 15, 37);
-        box-shadow: 0 0 0 black;
-        transform: translate(5px, 5px) !important;
+      background: rgb(3, 15, 37);
     }
-
-    &:hover {
-        background-color: #952f2f;
-
-        &:active {
-            background: rgb(3, 15, 37);
-        }
-    }
-}
-
-.windLine {
-    position: absolute;
-    bottom: 0;
-    width: 2px;
-    animation: wind 2s ease-out;
-    background-color: white;
-
-    &.animated {
-        animation: wind 2s ease-out;
-    }
-}
-
-.pixelSmoke {
-    background-color: rgba(153, 153, 153, 0.774);
-    position: absolute;
-    z-index: 3;
-    transition: right 1.5s ease-out, bottom 1.5s ease-out, background-color 1s;
-    opacity: 0;
-}
-
-@keyframes wind {
-    0% {
-        transform: translateY(0);
-    }
-
-    100% {
-        transform: translateY(-100px);
-    }
+  }
 }
 
 @keyframes rocketFire {
-    from {
-        background-position: 0 0;
-    }
+  from {
+    background-position: 0 0;
+  }
 
-    to {
-        background-position: -1100px 0;
-    }
+  to {
+    background-position: -1100px 0;
+  }
 }
 
 @keyframes showLaunchButton {
-    0% {
-        transform: scale(0);
-    }
+  0% {
+    transform: scale(0);
+  }
 
-    80% {
-        transform: scale(1.1);
-    }
+  80% {
+    transform: scale(1.1);
+  }
 
-    100% {
-        transform: scale(1);
-    }
+  100% {
+    transform: scale(1);
+  }
 }
 
 @keyframes hideLaunchButton {
-    0% {
-        transform: scale(1);
-    }
+  0% {
+    transform: scale(1);
+  }
 
-    80% {
-        transform: scale(1.1);
-    }
+  80% {
+    transform: scale(1.1);
+  }
 
-    100% {
-        transform: scale(0);
-    }
+  100% {
+    transform: scale(0);
+  }
 }
 
 @keyframes rocketMove {
-    0% {
-        transform: translateY(5px);
-    }
+  0% {
+    transform: translateY(5px);
+  }
 
-    50% {
-        transform: translateY(-5px);
-    }
+  50% {
+    transform: translateY(-5px);
+  }
 
-    100% {
-        transform: translateY(5px);
-    }
+  100% {
+    transform: translateY(5px);
+  }
 }
 
 @keyframes launchButton {
-    0% {
-        transform: rotate(0deg);
-    }
+  0% {
+    transform: rotate(0deg);
+  }
 
-    25% {
-        transform: rotate(5deg);
-    }
+  25% {
+    transform: rotate(5deg);
+  }
 
-    50% {
-        transform: rotate(0deg);
-    }
+  50% {
+    transform: rotate(0deg);
+  }
 
-    75% {
-        transform: rotate(-5deg);
-    }
+  75% {
+    transform: rotate(-5deg);
+  }
 
-    100% {
-        transform: rotate(0deg);
-    }
+  100% {
+    transform: rotate(0deg);
+  }
 }
 
 @keyframes selectRocket {
-    0% { transform: rotate(0deg); }
-    25% { transform: rotate(5deg); }
-    50% { transform: rotate(0deg); }
-    75% { transform: rotate(-5deg); }
-    100% { transform: rotate(0deg); }
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  75% {
+    transform: rotate(-5deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
 }

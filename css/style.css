@@ -1,121 +1,167 @@
 :root {
-    --button-open-blue: #2453edff;
-    --button-open-blue-hover: #1b40ba;
-    --button-open-blue-active: #0d2f9f;
+  --button-open-blue: #2453edff;
+  --button-open-blue-hover: #1b40ba;
+  --button-open-blue-active: #0d2f9f;
 
-    --credits-hover: #cd4e4e;
+  --credits-hover: #cd4e4e;
 
-    --modal-border: #131037;
-    --modal-background-color-light: #393975;
-    --modal-background-color-dark: #292955ff;
-    --modal-header-background-color: #232349ff;
-    --modal-open-new-tab-button: #2c6c42ff;
-    --modal-open-new-tab-button-hover: #27603bff;
-    --modal-close-button: #a63131;
-    --modal-close-button-hover: #8e2929;
-    --modal-help-button: #624697;
-    --modal-help-button-hover: #4d3775;
+  --modal-border: #131037;
+  --modal-background-color-light: #393975;
+  --modal-background-color-dark: #292955ff;
+  --modal-header-background-color: #232349ff;
+  --modal-open-new-tab-button: #2c6c42ff;
+  --modal-open-new-tab-button-hover: #27603bff;
+  --modal-close-button: #a63131;
+  --modal-close-button-hover: #8e2929;
+  --modal-help-button: #624697;
+  --modal-help-button-hover: #4d3775;
 }
 
 @font-face {
-    font-family: normal;
-    src: url("../fonts/normal.ttf");
+  font-family: normal;
+  src: url("../fonts/normal.ttf");
 }
 
 @font-face {
-    font-family: pixelart;
-    src: url("../fonts/Minecraft.ttf");
+  font-family: pixelart;
+  src: url("../fonts/Minecraft.ttf");
 }
 
 html {
-    scroll-behavior: smooth;
-    overflow-x: hidden;
+  scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-    background-image: url("../img/background-site.gif");
-    background-attachment: fixed;
-    background-size: cover;
-    background-repeat: no-repeat;
-    background-position: center 0%;
+  background-image: url("../img/background-site.png");
+  background-attachment: fixed;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center 0%;
+  image-rendering: pixelated;
 }
 
 #starfield {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    display: block;
-    width: 100vw;
-    height: 100vh;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  display: block;
+  width: 100vw;
+  height: 100vh;
 }
 
 header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 100px;
-    margin: 0;
-    padding: 0;
-    height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 100px;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
 
-    .welcome_text {
-        font-size: 70px;
-        text-align: center;
-    }
+  .welcome_text {
+    font-size: 70px;
+    text-align: center;
+  }
 }
 
 main {
-    margin: 0 150px 100px 90px;
-    position: relative;
-    z-index: 2;
+  margin: 0 150px 400px 90px;
+  position: relative;
+  z-index: 2;
 }
 
 footer {
-    position: relative;
-    z-index: 1;
-    height: 700px;
-    background: url("../img/footer.gif") no-repeat right center;
-    background-size: auto 100%;
-    width: 100%;
+  .footer_left_image {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    z-index: 4;
+    width: 575px;
+    height: 400px;
+  }
 
-    .footer_left_image {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        z-index: 4;
-        width: 575px;
-        height: 400px;
+  .credits_group {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+  }
+
+  .credits {
+    font-family: pixelart, sans-serif;
+    color: white;
+    text-align: center;
+    margin-top: 100px;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 17px;
+
+    a {
+      animation: color-change 10s infinite;
+
+      &:hover {
+        color: var(--credits-hover);
+        animation: none;
+      }
     }
+  }
+}
 
-    .credits_group {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 50px;
-    }
+.floor {
+  background-image: url("../img/footer/footer.png");
+  width: 100%;
+  height: 540px;
+  background-position: center;
 
-    .credits {
-        font-family: pixelart, sans-serif;
-        color: white;
-        text-align: center;
-        margin-top: 100px;
-        user-select: none;
-        display: flex;
-        align-items: center;
-        gap: 5px;
-        font-size: 17px;
+  background-repeat: repeat-x;
+  background-position: right bottom;
+  background-size: auto 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+}
 
-        a {
-            animation: color-change 10s infinite;
+footer {
+  --parallax-height: 700px;
+  --footer-gap: 100px;
 
-            &:hover {
-                color: var(--credits-hover);
-                animation: none;
-            }
-        }
-    }
+  position: relative;
+  z-index: 1;
+  height: calc(var(--parallax-height) + var(--footer-gap));
+  width: 100%;
+  overflow: hidden;
+  image-rendering: pixelated;
+}
+
+.footer-parallax {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--parallax-height);
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.parallax-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: calc(100% + 150px);
+
+  background-repeat: repeat-x;
+  background-position: center bottom;
+  background-size: auto 100%;
+
+  will-change: transform;
+  image-rendering: pixelated;
 }
 
 h1,
@@ -124,105 +170,115 @@ h3,
 p,
 div,
 button {
-    font-family: normal, sans-serif;
-    color: white;
+  font-family: normal, sans-serif;
+  color: white;
 }
 
 h1 {
-    font-size: clamp(10px, 12vw, 70px);
-    text-align: center;
-    user-select: none;
+  font-size: clamp(10px, 12vw, 70px);
+  text-align: center;
+  user-select: none;
 }
 
 h2 {
-    font-size: clamp(20px, 2vw, 120px);
-    text-align: center;
-    user-select: none;
+  font-size: clamp(20px, 2vw, 120px);
+  text-align: center;
+  user-select: none;
 }
 
 p {
-    font-size: 20px;
-    text-align: center;
+  font-size: 20px;
+  text-align: center;
 }
 
 .smooth-scroll {
-    scroll-behavior: auto;
-    transition-timing-function: ease-in;
+  scroll-behavior: auto;
+  transition-timing-function: ease-in;
 }
 
 .no-scroll {
-    overflow-y: hidden;
+  overflow-y: hidden;
 }
 
 @keyframes color-change {
-    0% {
-        color: rgb(204, 38, 38);
-    }
-    10% {
-        color: rgb(235, 134, 19);
-    }
-    20% {
-        color: rgb(223, 236, 35);
-    }
-    30% {
-        color: rgb(59, 219, 20);
-    }
-    40% {
-        color: rgb(17, 247, 235);
-    }
-    50% {
-        color: rgb(70, 143, 240);
-    }
-    60% {
-        color: rgb(190, 71, 245);
-    }
-    70% {
-        color: rgb(156, 21, 209);
-    }
-    80% {
-        color: rgb(216, 59, 190);
-    }
-    90% {
-        color: rgb(223, 61, 136);
-    }
-    100% {
-        color: rgb(204, 38, 38);
-    }
+  0% {
+    color: rgb(204, 38, 38);
+  }
+
+  10% {
+    color: rgb(235, 134, 19);
+  }
+
+  20% {
+    color: rgb(223, 236, 35);
+  }
+
+  30% {
+    color: rgb(59, 219, 20);
+  }
+
+  40% {
+    color: rgb(17, 247, 235);
+  }
+
+  50% {
+    color: rgb(70, 143, 240);
+  }
+
+  60% {
+    color: rgb(190, 71, 245);
+  }
+
+  70% {
+    color: rgb(156, 21, 209);
+  }
+
+  80% {
+    color: rgb(216, 59, 190);
+  }
+
+  90% {
+    color: rgb(223, 61, 136);
+  }
+
+  100% {
+    color: rgb(204, 38, 38);
+  }
 }
 
 @media screen and (max-width: 580px) {
-    main {
-        margin: 0;
-        background-color: rgba(0, 0, 0, 0.849);
-    }
+  main {
+    margin: 0;
+    background-color: rgba(0, 0, 0, 0.849);
+  }
 }
 
 @media screen and (max-width: 980px) {
-    #welcome p {
-        margin: 0 25%;
-        line-height: 1.5;
-    }
+  #welcome p {
+    margin: 0 25%;
+    line-height: 1.5;
+  }
 }
 
 @media screen and (max-width: 770px) {
-    .footer_left_image {
-        display: none;
-    }
+  .footer_left_image {
+    display: none;
+  }
 }
 
 @media screen and (max-width: 490px) {
-    .credits_group {
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-        margin-top: 100px;
-    }
+  .credits_group {
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    margin-top: 100px;
+  }
 
-    .credits {
-        margin: 0;
-    }
+  .credits {
+    margin: 0;
+  }
 
-    .welcome_text {
-        font-size: 40px;
-    }
+  .welcome_text {
+    font-size: 40px;
+  }
 }

@@ -1,4 +1,4 @@
-import {detectMobile} from "./utils.js";
+import { detectMobile } from "./utils.js";
 
 const link_website = "https://lucasvaugrente.github.io/pixel_gallery/";
 
