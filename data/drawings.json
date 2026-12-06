@@ -10,7 +10,7 @@
       "software": "Pixilart",
       "colors": 54,
       "date": "2023-11-05",
-      "content": "This is my very first pixel art piece. I was inspired by this image: https://www.artstation.com/artwork/QrbZnE. Unfortunately, I no longer know who the original artist is, because it has been copied by so many people. It was a pretty ambitious challenge for my first pixel art piece, since I'd never done pixel art before and had never created an animation, but just seeing this drawing made me want to try it myself. I didn't have to worry about color theory. It was fun to make."
+      "content": "This is my very first pixel art piece. I was inspired by this <a href='https://www.artstation.com/artwork/QrbZnE' target='_blank'>image</a>. Unfortunately, I no longer know who the original artist is, because it has been copied by so many people.\n\nIt was a pretty ambitious challenge for my first pixel art piece, since I'd never done pixel art before and had never created an animation, but just seeing this drawing made me want to try it myself. I didn't have to worry about color theory. It was fun to make."
     },
     {
       "class": "mood_ghibli",
@@ -21,7 +21,8 @@
       "format": "landscape",
       "software": "Pixilart",
       "colors": 185,
-      "date": "2023-11-26"
+      "date": "2023-11-26",
+      "content": "A pixel art of an artist (maybe me) watching \"My neighbor Totoro.\" I remember that it was at that moment that I discovered the technique of measuring several shadows and differences in light to create this effect of light coming out of the television and coming from the window.\n\nIt was the moment of enlightenment for me to have discovered this technique. Honestly, I think it’s my worst pixel art, but it was this drawing that allowed me to use the technique.\n\nMaybe I would do it again in a better version."
     },
     {
       "class": "stan_portal",
@@ -32,7 +33,8 @@
       "format": "landscape",
       "software": "Pixilart",
       "colors": 237,
-      "date": "2023-12-04"
+      "date": "2023-12-04",
+      "content": "A reference to Gravity Falls, one of my favorite cartoons (thanks Alex Hirsch). A huge spoil unfortunately, so if you discover that before seeing the series, well sorry :( \n\nBut it’s one of my favorite scenes ever with the main music but modified giving an epic side. I keep going back to this series every year, and when I started pixel art, I told myself that I had to do this scene.\n\n Here is the <a href='https://static.wikia.nocookie.net/gravityfalls/images/2/2b/S1e20_portal_open.png/revision/latest/scale-to-width-down/1000?cb=20130805001328' target='_blank'>reference</a>."
     },
     {
       "class": "mont_saint_michel",
