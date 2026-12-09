@@ -106,68 +106,45 @@
 #landingRocket,
 .launchRocket {
   font-family: pixelart, serif;
-  font-size: 20px;
+  font-size: 16px;
   background-color: var(--modal-close-button);
   color: white;
   text-decoration: none;
   border: solid 2px var(--modal-border);
-  padding: 10px 9px 7px 10px;
+  padding: 2px;
+  padding-top: 5px;
+  padding-left: 4px;
   cursor: pointer;
   text-transform: uppercase;
   letter-spacing: 2px;
   transform-style: preserve-3d;
   z-index: 3;
-  box-shadow:
-    1px 1px 0 var(--modal-border),
-    2px 2px 0 var(--modal-border),
-    3px 3px 0 var(--modal-border),
-    4px 4px 0 var(--modal-border),
-    5px 5px 0 var(--modal-border);
+  box-shadow: 0 8px 0 var(--modal-border);
+
   transition: opacity 0.2s ease-in-out !important;
-}
-
-#landingRocket {
-  position: relative;
-  user-select: none;
-
-  &:active {
-    background: var(--modal-border);
-    box-shadow: 0 0 0 black;
-    transform: translate(5px, 5px) !important;
-  }
-
-  &:hover {
-    background-color: #952f2f;
-
-    &:active {
-      background: var(--modal-border);
-    }
-  }
 }
 
 .launchRocket {
   position: absolute;
-  bottom: 30px;
-  right: 30px;
-  animation: hideLaunchButton 0.4s ease-out forwards;
+  bottom: 78px;
+  right: 126px;
   user-select: none;
+  width: 144px;
+  height: 34px;
+  letter-spacing: 7px;
+  text-align: center;
 
   &.show {
     animation: showLaunchButton 0.4s ease-out forwards;
   }
 
   &:active {
-    background: rgb(3, 15, 37);
     box-shadow: 0 0 0 black;
-    transform: translate(5px, 5px) !important;
+    transform: translateY(8px) !important;
   }
 
   &:hover {
     background-color: #952f2f;
-
-    &:active {
-      background: rgb(3, 15, 37);
-    }
   }
 }
 
