@@ -11,6 +11,7 @@
   z-index: 2;
   margin: 1em;
   transition: transform 0.8s ease-in-out;
+  image-rendering: pixelated;
 
   &.onspace {
     background: url("../img/rocket/rocket_animation.png") 0 0;
