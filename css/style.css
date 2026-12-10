@@ -63,7 +63,18 @@ header {
 
   .welcome_text {
     font-size: 70px;
+    padding: 20px;
     text-align: center;
+    box-shadow: 0 0 90px rgb(0, 0, 0);
+    background-color: #00000080;
+    border-radius: 50px;
+  }
+
+  p {
+    padding: 20px;
+    box-shadow: 0 0 135px rgb(0, 0, 0);
+    background-color: #0000004a;
+    border-radius: 50px;
   }
 }
 
